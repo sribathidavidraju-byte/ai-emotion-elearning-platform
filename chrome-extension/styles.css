@@ -1,0 +1,112 @@
+/* Emotion Overlay Styles */
+.emotion-overlay {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 10000 !important;
+  pointer-events: none !important;
+}
+
+.emotion-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: white !important;
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  backdrop-filter: blur(4px) !important;
+  border: 2px solid transparent !important;
+  transition: all 0.3s ease !important;
+}
+
+.emotion-badge.happy { border-color: #4caf50 !important; }
+.emotion-badge.angry { border-color: #f44336 !important; }
+.emotion-badge.sad { border-color: #9c27b0 !important; }
+.emotion-badge.confused { border-color: #ff9800 !important; }
+.emotion-badge.frustrated { border-color: #e91e63 !important; }
+.emotion-badge.sleepy {
+  animation: pulse 2s infinite !important;
+  border-color: #f44336 !important;
+}
+
+.emotion-icon {
+  font-size: 16px !important;
+}
+
+.emotion-text {
+  text-transform: capitalize !important;
+}
+
+.engagement {
+  background: rgba(255, 255, 255, 0.2) !important;
+  padding: 2px 6px !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+}
+
+.alert-icon {
+  font-size: 14px !important;
+  margin-left: 4px !important;
+}
+
+/* Monitoring Status */
+#ai-monitor-status {
+  position: fixed !important;
+  top: 80px !important;
+  right: 20px !important;
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  padding: 10px 16px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  z-index: 10001 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.status-dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: #4caf50 !important;
+  border-radius: 50% !important;
+  animation: blink 2s infinite !important;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Toast Notifications */
+.emotion-toast {
+  position: fixed !important;
+  top: 140px !important;
+  right: 20px !important;
+  background: white !important;
+  color: #333 !important;
+  padding: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+  z-index: 10002 !important;
+  max-width: 300px !important;
+  animation: slideIn 0.3s ease !important;
+}
+
+.emotion-toast.critical { border-left: 4px solid #f44336 !important; }
+.emotion-toast.high { border-left: 4px solid #ff9800 !important; }
+.emotion-toast.medium { border-left: 4px solid #2196f3 !important; }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

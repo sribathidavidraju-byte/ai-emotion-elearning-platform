@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .header h1 {
+      font-size: 16px;
+      margin: 0;
+      color: #1a73e8;
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #4caf50;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #5f6368;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+    
+    .status-dot.active {
+      background: #4caf50;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .settings {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #dadce0;
+    }
+    
+    .setting-row {
+      margin-bottom: 12px;
+    }
+    
+    .setting-row label {
+      display: block;
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 4px;
+    }
+    
+    .setting-row input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    
+    .btn-primary {
+      width: 100%;
+      padding: 10px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .btn-primary:hover {
+      background: #1557b0;
+    }
+    
+    .info {
+      margin-top: 12px;
+      padding: 12px;
+      background: #e8f0fe;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #1967d2;
+      line-height: 1.5;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .stat-box {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a73e8;
+    }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size: 20px;">🤖</span>
+    <h1>AI Emotion Monitor</h1>
+  </div>
+  
+  <div class="toggle-container">
+    <div>
+      <strong>Monitoring</strong>
+      <div class="status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Inactive</span>
+      </div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleBtn">
+      <span class="slider"></span>
+    </label>
+  </div>
+  
+  <div class="stats" id="statsSection" style="display: none;">
+    <div class="stat-box">
+      <div class="stat-value" id="participantCount">0</div>
+      <div class="stat-label">Participants</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="avgEngagement">0%</div>
+      <div class="stat-label">Avg Engagement</div>
+    </div>
+  </div>
+  
+  <div class="settings">
+    <div class="setting-row">
+      <label>Backend Server URL</label>
+      <input type="text" id="serverUrl" value="http://localhost:8000">
+    </div>
+    <div class="setting-row">
+      <label>Session ID</label>
+      <input type="text" id="sessionId" value="meet-default">
+    </div>
+    <button class="btn-primary" id="saveBtn">Save Settings</button>
+  </div>
+  
+  <div class="info">
+    💡 This extension analyzes facial expressions during Google Meet calls to detect engagement and emotions in real-time.
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
